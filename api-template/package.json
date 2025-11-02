@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "aws-sdk": "^2.1692.0"
+  },
+  "dependencies": {
+    "serverless-dynamodb-local": "^0.2.40",
+    "serverless-offline": "^14.4.0",
+    "serverless-plugin-offline-dynamodb-stream": "^1.0.20"
+  }
+}
