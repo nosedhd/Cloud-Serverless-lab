@@ -8,62 +8,13 @@ provider:
 
 plugins:
   - serverless-offline
-  - serverless-dynamodb-local
-custom:
-  dynamodb:
-    stages: [local]
-    start:
-      port: 8000
-      docker: true
-      inMemory: true
-      heapInitial: 200m
-      heapMax: 1g
-      migrate: true
+
 
 functions:
-  api-read:
-    handler: crud.read
+  calculate:
+    handler: handler.calculate
     events:
       - http:
-          path: read
-          method: GET
-          cors: true
-
-  api-create:
-    handler: crud.create
-    events:
-      - http:
-          path: create
+          path: calculate
           method: POST
           cors: true
-
-  api-update:
-    handler: crud.update
-    events:
-      - http:
-          path: update
-          method: PUT
-          cors: true
-          
-  api-delete:
-    handler: crud.del
-    events:
-      - http:
-          path: delete
-          method: DELETE
-          cors: true
-
-
-resources:
-  Resources:
-    UserStable:
-      Type: AWS::DynamoDB::Table
-      Properties:
-        TableName: UserStable
-        AttributeDefinitions:
-          - AttributeName: pk
-            AttributeType: S
-        KeySchema:
-          - AttributeName: pk
-            KeyType: HASH
-        BillingMode: PAY_PER_REQUEST
